@@ -5,18 +5,23 @@ import productService from './services/productService.ts'
 import Navbar from './components/Navbar.tsx'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
-import Card from '@mui/material/Card'
+import ProductCard from './components/ProductCard.tsx'
+import { Grid } from '@mui/material'
+
+interface ProductType {
+  id: string
+  title: string
+  shortDescription: string
+}
 
 function App() {
-
-  const [products, setProducts] = useState([])
+  const [products, setProducts] = useState<ProductType[]>([])
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch('http://localhost:3001/products')
-        const data = await response.json()
-        setProducts(data)
+        const productData = await productService.getAll()
+        setProducts(productData)
       } catch (error) {
         console.error('Error fetching products:', error)
       }
@@ -28,18 +33,15 @@ function App() {
   return (
     <div>
       <Navbar />
-      <Container maxWidth="sm" sx={{ mt: 2 }}>
+      <Container maxWidth="md" sx={{ mt: 2 }}>
         <Typography variant="h4" component="h1" gutterBottom>
         Products
         </Typography>
-        <Card variant="outlined" sx={{ p: 2, mb: 2, maxWidth: 250 }}>
-          <Typography variant="h6" component="h2">
-            Product 1
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            This is a description of Product 1.
-          </Typography>
-        </Card>
+        <Grid container spacing={1}>
+          { products.map(product =>
+            <ProductCard title={product.title} shortDescription={product.shortDescription} key={product.id} />
+          )}
+        </Grid>
       </Container>
     </div>
   )
