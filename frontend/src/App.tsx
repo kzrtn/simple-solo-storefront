@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
+import {
+  Routes, Route, useMatch
+} from 'react-router'
 
 import productService from './services/productService.ts'
 
 import Navbar from './components/Navbar.tsx'
-import Container from '@mui/material/Container'
-import Typography from '@mui/material/Typography'
-import ProductCard from './components/ProductCard.tsx'
-import { Grid } from '@mui/material'
+import LandingPage from './components/LandingPage.tsx'
+import ProductList from './components/ProductsPage.tsx'
+import ProductDetails from './components/ProductDetails.tsx'
 
 interface ProductType {
   id: string
@@ -30,19 +32,21 @@ function App() {
     fetchProducts()
   }, [])
 
+  const productMatch = useMatch('/products/:id')
+  const product = productMatch ? products.find(p => p.id === productMatch.params.id) : null
+
   return (
     <div>
       <Navbar />
-      <Container maxWidth="md" sx={{ mt: 2 }}>
-        <Typography variant="h4" component="h1" gutterBottom>
-        Products
-        </Typography>
-        <Grid container spacing={1}>
-          { products.map(product =>
-            <ProductCard title={product.title} shortDescription={product.shortDescription} key={product.id} />
-          )}
-        </Grid>
-      </Container>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/products" element={products && <ProductList products={products} />} />
+        <Route path="/products/:id" element={
+          <ProductDetails
+            product={product}
+          />
+        } />
+      </Routes>
     </div>
   )
 }
