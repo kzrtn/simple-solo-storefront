@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { type EmblaOptionsType } from 'embla-carousel'
 import useEmblaCarousel from 'embla-carousel-react'
 import Fade from 'embla-carousel-fade'
@@ -12,20 +12,22 @@ const ProductSmallImageCarousel = (props: PropType) => {
   const { slides, options } = props
   const [emblaRef, emblaApi] = useEmblaCarousel(options, [Fade()])
   const [isHovered, setIsHovered] = useState(false);
+  let initialHover = 0
 
   useEffect(() => {
     if (!emblaApi) return
 
     if (!isHovered) {
       emblaApi.scrollTo(0)
+      clearInterval(initialHover)
       return
     }
 
     if (slides.length < 2) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    emblaApi.scrollNext()
-
+    //initialHover = setInterval(() => emblaApi.scrollNext(), 500) THIS IS BUGGY
+    
     const intervalId = window.setInterval(() => {
       emblaApi.scrollNext()
     }, 2000)
