@@ -274,3 +274,11 @@
     font-size: 0.875rem;
   }
 }
+
+.product_embla_small {
+  width: 100%;
+  max-width: 250px;
+  max-height: 250px;
+  overflow: hidden;
+  --slide-height: 100%;
+}
