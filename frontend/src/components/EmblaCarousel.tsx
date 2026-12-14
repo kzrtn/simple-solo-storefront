@@ -6,9 +6,18 @@ import {
   PrevButton,
   usePrevNextButtons
 } from './EmblaCarouselArrowButtons.tsx'
+import { Link } from 'react-router'
+import Container from '@mui/material/Container'
 
 type PropType = {
-  slides: string[]
+  slides: [{
+    title: string,
+    tagline: string,
+    image: string,
+    align: 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'center',
+    buttonText: string,
+    buttonLink: string
+  }]
   options?: EmblaOptionsType
 }
 
@@ -17,6 +26,7 @@ const EmblaCarousel = (props: PropType) => {
   const [emblaRef, emblaApi] = useEmblaCarousel(options)
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
+  const selectedSlide = slides[selectedIndex]
 
   const {
     onPrevButtonClick,
@@ -45,15 +55,39 @@ const EmblaCarousel = (props: PropType) => {
     }
   }, [emblaApi])
 
+  useEffect(() => {
+    if (!emblaApi || slides.length < 2) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const intervalId = window.setInterval(() => {
+      emblaApi.scrollNext()
+    }, 10000)
+
+    return () => window.clearInterval(intervalId)
+  }, [emblaApi, slides.length])
+
   return (
     <div className="embla">
+      {selectedSlide && (
+        <Container maxWidth="lg" className="embla__cta-layout">
+          <div className={`embla__cta_container embla__cta_container--align-${selectedSlide.align}`}>
+            <div className="embla__text">
+              <h1>{selectedSlide.title}</h1>
+              <h3>{selectedSlide.tagline}</h3>
+              <Link to={selectedSlide.buttonLink}>
+                <button className="embla__cta-button">{selectedSlide.buttonText}</button>
+              </Link>
+            </div>
+          </div>
+        </Container>
+      )}
       <div className="embla__viewport" ref={emblaRef}>
         <div className="embla__container">
           {slides.map((index) => (
-            <div className="embla__slide" key={index}>
+            <div className="embla__slide" key={index.title}>
               <div className="embla__slide__number">
                 <img
-                  src={index}
+                  src={index.image}
                 />
               </div>
             </div>
