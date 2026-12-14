@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 .embla {
+  position: relative;
   max-width: 100%;
   margin: auto;
 
@@ -39,17 +40,19 @@
 }
 
 .embla__controls {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  justify-content: space-between;
-  gap: 1.2rem;
-  margin-top: 1.8rem;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .embla__buttons {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.6rem;
+  position: absolute;
+  top: 45%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 
@@ -71,11 +74,12 @@
 
   z-index: 1;
   border-radius: 50%;
-  color: var(--text-body);
+  color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   transform: rotate(0deg);
+  pointer-events: auto;
 }
 
 .embla__button--disabled {
@@ -85,14 +89,20 @@
 .embla__button__svg {
   width: 35%;
   height: 35%;
+  color: white;
+  filter: drop-shadow(0 1px 2px black);
 }
 
 .embla__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
-  margin-right: calc((2.6rem - 1.4rem) / 2 * -1);
+  pointer-events: auto;
 }
 
 .embla__dot {
@@ -107,8 +117,8 @@
   border: 0;
   padding: 0;
   margin: 0;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 1.4rem;
+  height: 1.4rem;
 
   display: flex;
   align-items: center;
@@ -119,9 +129,6 @@
 
 .embla__dot:before,
 .embla__dot:after {
-  width: 1.4rem;
-  height: 1.4rem;
-
   border-radius: 50%;
   position: absolute;
   display: flex;
@@ -130,11 +137,17 @@
 }
 
 .embla__dot:before {
-  border: 0.2rem solid var(--detail-medium-contrast);
+  width: 0.4rem;
+  height: 0.4rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  filter: drop-shadow(0 1px 2px black);
 }
 
 .embla__dot:after {
-  border: 0.2rem solid var(--text-body);
+  width: 0.6rem;
+  height: 0.6rem;
+  background-color: rgb(108, 228, 252);
+  filter: drop-shadow(0 1px 2px black);
   opacity: 0;
 }
 
