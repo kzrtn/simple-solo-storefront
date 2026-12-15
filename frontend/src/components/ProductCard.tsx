@@ -1,15 +1,16 @@
 import Card from '@mui/material/Card'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
+import StarRating from './StarRating'
 import NoImage from '../assets/No_Image_Available.jpg'
 
-import ProductSmallImageCarousel from './ProductSmallImageCarousel'
+import SmallImageCarousel from './SmallImageCarousel'
 import { type EmblaOptionsType } from 'embla-carousel'
 
 import AppleImage1 from '../assets/apple1.jpg'
 import AppleImage2 from '../assets/apple2.jpg'
 import AppleImage3 from '../assets/apple3.webp'
-import StarRating from './StarRating'
+
 
 const OPTIONS: EmblaOptionsType = { loop: true }
 const SLIDES = [AppleImage1, AppleImage2, AppleImage3]
@@ -27,15 +28,16 @@ const ProductCard = (props: ProductCard) => {
   const {id, images, title, shortDescription, price, rating} = props
   const ratingNumber = Number(rating)
   return (
-    <Card variant="outlined" sx={{ p: '0.8rem', width: 250, height: 400, position: 'relative' }}>
+    <Card variant="outlined" sx={{ p: '0.8rem', width: 280, height: 430, position: 'relative' }}>
       {!images && (
         <div>
-          <ProductSmallImageCarousel slides={SLIDES} options={OPTIONS} />
+          <SmallImageCarousel slides={SLIDES} options={OPTIONS} />
         </div>
       )}
       <Box
         sx={{
           height: '5.5rem',
+          marginTop: '0.15rem',
           overflow: 'hidden',
           position: 'relative',
           '&::after': {

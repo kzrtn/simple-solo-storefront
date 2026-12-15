@@ -69,7 +69,7 @@ const StarRating = ({id, ratingOutOfFive, size}: { id: string; ratingOutOfFive: 
         <rect x="0" y="0" width={TOTAL_WIDTH} height={TOTAL_HEIGHT} fill={`url(#star-${id})`} />
         <rect x="0" y="0" width={filledWidth} height={TOTAL_HEIGHT} fill={`url(#star-filled-${id})`} />
       </svg>
-      <Typography variant="body1" color="textDisabled" sx={{ ml: 0.5, fontSize: fontSize }}>
+      <Typography variant="body1" color="textDisabled" sx={{ ml: 0.5, fontSize: fontSize, marginTop: '2px' }}>
         ({ratingOutOfFive})
       </Typography>
     </div>
