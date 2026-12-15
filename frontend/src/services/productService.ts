@@ -1,6 +1,6 @@
 import axios from "axios"
 
-const baseURL = "http://localhost:3002/products"
+const baseURL = "http://localhost:3001/products"
 
 const getAll = async () => {
   try {

@@ -1,5 +1,6 @@
 import { Container, Grid, Typography } from "@mui/material"
 import Card from '@mui/material/Card'
+import StarRating from "./StarRating"
 
 const ProductDetails = ({product}) => {
   return (
@@ -13,6 +14,7 @@ const ProductDetails = ({product}) => {
               {product.title}
               </Typography>
               <p>{product.shortDescription}</p>
+              <StarRating id={product.id} ratingOutOfFive={4.5} />
             </Card>
           </Grid>
         </>

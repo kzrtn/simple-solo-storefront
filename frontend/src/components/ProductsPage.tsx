@@ -16,7 +16,10 @@ const ProductList = ({products}) => {
               <ProductCard
                 title={product.title}
                 shortDescription={product.shortDescription}
-                image={product.image}
+                images={product.images}
+                id={product.id}
+                price={product.price}
+                rating={product.rating}
               />
             </Link>
           )

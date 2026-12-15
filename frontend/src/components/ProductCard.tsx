@@ -1,4 +1,5 @@
 import Card from '@mui/material/Card'
+import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import NoImage from '../assets/No_Image_Available.jpg'
 
@@ -8,24 +9,57 @@ import { type EmblaOptionsType } from 'embla-carousel'
 import AppleImage1 from '../assets/apple1.jpg'
 import AppleImage2 from '../assets/apple2.jpg'
 import AppleImage3 from '../assets/apple3.webp'
+import StarRating from './StarRating'
 
 const OPTIONS: EmblaOptionsType = { loop: true }
 const SLIDES = [AppleImage1, AppleImage2, AppleImage3]
 
-const ProductCard = ({images, title, shortDescription}: {title: string, shortDescription: string}) => {
+interface ProductCard {
+  id: string
+  title: string
+  shortDescription: string
+  images: string[]
+  price: number
+  rating: number
+}
+
+const ProductCard = (props: ProductCard) => {
+  const {id, images, title, shortDescription, price, rating} = props
+  const ratingNumber = Number(rating)
   return (
-    <Card variant="outlined" sx={{ p: 1.5, width: 250, height: 350 }}>
+    <Card variant="outlined" sx={{ p: '0.8rem', width: 250, height: 400, position: 'relative' }}>
       {!images && (
         <div>
           <ProductSmallImageCarousel slides={SLIDES} options={OPTIONS} />
         </div>
       )}
-      <Typography variant="h6" component="h2">
-        {title}
-      </Typography>
-      <Typography variant="body2" color="text.secondary">
-        {shortDescription}
-      </Typography>
+      <Box
+        sx={{
+          height: '5.5rem',
+          overflow: 'hidden',
+          position: 'relative',
+          '&::after': {
+            content: '""',
+            position: 'absolute',
+            inset: 'auto 0 0',
+            height: '1.5rem',
+            background: 'linear-gradient(to bottom, transparent, #fff)',
+          },
+        }}
+      >
+        <Typography variant="h6" component="h2">
+          <b>{title}</b>
+        </Typography>
+        <Typography variant="body2">
+          {shortDescription}
+        </Typography>
+      </Box>
+      <div style={{ position: 'absolute', bottom: '0.8rem'}}>
+        <StarRating ratingOutOfFive={ratingNumber} id={id} size='small' />
+        <Typography variant="h6">
+          <b>${Number(price).toFixed(2).toString()}</b>
+        </Typography>
+      </div>
     </Card>
   )
 }

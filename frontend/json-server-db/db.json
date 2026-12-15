@@ -3,22 +3,30 @@
     {
       "id": "1",
       "title": "a title",
-      "shortDescription": "some description of a product here"
+      "shortDescription": "some description of a product here",
+      "price": "12.1",
+      "rating": "4.5"
     },
     {
       "id": "2",
       "title": "another title",
-      "shortDescription": "you should click on this and buy something"
+      "shortDescription": "you should click on this and buy something and something and something and something and something and something",
+      "price": "99.99",
+      "rating": "3"
     },
     {
       "title": "new title third3",
       "shortDescription": "a new descriptionarstarstrast",
-      "id": "HorEfDP2iik"
+      "id": "HorEfDP2iik",
+      "price": "2",
+      "rating": "5"
     },
     {
       "title": "A fourth product",
       "shortDescription": "easy to install and keep!",
-      "id": "pn2kMyRj8rg"
+      "id": "pn2kMyRj8rg",
+      "price": "5.99",
+      "rating": "1.25"
     }
   ],
   "comments": [
