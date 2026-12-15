@@ -18,6 +18,8 @@ const ProductList = ({products}) => {
                 shortDescription={product.shortDescription}
                 images={product.images}
                 id={product.id}
+                price={product.price}
+                rating={product.rating}
               />
             </Link>
           )
