@@ -257,8 +257,26 @@
   transition: background-color 0.2s ease-in-out;
 }
 
-/* When width is less than 450px */
-@media all and (max-width: 990px) {
+.product_embla_small {
+  width: 100%;
+  max-width: 250px;
+  max-height: 250px;
+  overflow: hidden;
+  --slide-height: 100%;
+}
+
+.product_embla_large {
+  width: 100%;
+  overflow: hidden;
+  --slide-height: 100%;
+}
+
+.large_carousel_container {
+  width: 45%;
+}
+
+/* When width is less than 900px */
+@media all and (max-width: 900px) {
   .embla__text h1 {
     font-size: 2rem;
   }
@@ -273,12 +291,8 @@
     padding: 0.4rem 1rem;
     font-size: 0.875rem;
   }
-}
 
-.product_embla_small {
-  width: 100%;
-  max-width: 250px;
-  max-height: 250px;
-  overflow: hidden;
-  --slide-height: 100%;
+  .large_carousel_container {
+    width: 100%;
+  }
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { type EmblaOptionsType } from 'embla-carousel'
 import useEmblaCarousel from 'embla-carousel-react'
 import Fade from 'embla-carousel-fade'
@@ -8,7 +8,7 @@ type PropType = {
   options?: EmblaOptionsType
 }
 
-const ProductSmallImageCarousel = (props: PropType) => {
+const SmallImageCarousel = (props: PropType) => {
   const { slides, options } = props
   const [emblaRef, emblaApi] = useEmblaCarousel(options, [Fade()])
   const [isHovered, setIsHovered] = useState(false);
@@ -43,11 +43,9 @@ const ProductSmallImageCarousel = (props: PropType) => {
         <div className="embla__container">
           {slides.map((index) => (
             <div className="embla__slide" key={index}>
-              <div className="embla__slide__number">
-                <img
-                  src={index}
-                />
-              </div>
+              <img
+                src={index}
+              />
             </div>
           ))}
         </div>
@@ -56,4 +54,4 @@ const ProductSmallImageCarousel = (props: PropType) => {
   )
 }
 
-export default ProductSmallImageCarousel
+export default SmallImageCarousel
