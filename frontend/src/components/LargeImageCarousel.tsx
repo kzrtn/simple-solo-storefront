@@ -14,7 +14,7 @@ type PropType = {
 
 const LargeImageCarousel = (props: PropType) => {
   const { slides, options } = props
-  const [emblaRef, emblaApi] = useEmblaCarousel(options)
+  const [emblaRef, emblaApi] = useEmblaCarousel()
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
   const selectedSlide = slides[selectedIndex]
@@ -80,17 +80,17 @@ const LargeImageCarousel = (props: PropType) => {
           </div>
         </div>
       </div>
-      <div style={{display: 'flex', justifyContent: 'center'}}>
+      <div style={{display: 'flex', justifyContent: 'center', maxWidth: '100%', overflowX: 'auto'}}>
           {slides.map((image, index) => {
             if (Number(index) === selectedIndex) {
               return (
-                <img style={{ width: '3rem', border: '2px solid #536a9b'}}
+                <img style={{ width: '3rem', border: '2px solid #536a9b', margin: '2px'}}
                   src={image}
                 />
               )
             } else {
               return (
-                <img style={{ width: '3rem'}}
+                <img style={{ width: '3rem', border: '1px solid #d1d1d1', margin: '2px'}} onClick={() => emblaApi?.scrollTo(Number(index))}
                   src={image}
                 />
               )
