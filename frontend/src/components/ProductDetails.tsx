@@ -11,7 +11,7 @@ import AppleImage3 from '../assets/apple3.webp'
 import StarRating from './StarRating'
 
 const OPTIONS: EmblaOptionsType = { loop: true }
-const SLIDES = [AppleImage1, AppleImage2, AppleImage3, AppleImage1, AppleImage2, AppleImage3, AppleImage1, AppleImage2, AppleImage3, AppleImage1, AppleImage2, AppleImage3]
+const SLIDES = [AppleImage1, AppleImage2, AppleImage3]
 
 const ProductDetails = ({product}) => {
   if (!product) return
