@@ -84,13 +84,13 @@ const LargeImageCarousel = (props: PropType) => {
           {slides.map((image, index) => {
             if (Number(index) === selectedIndex) {
               return (
-                <img style={{ width: '3rem', border: '2px solid #536a9b', margin: '2px'}}
+                <img key={`small-${index}`} style={{ width: '3rem', border: '2px solid #536a9b', margin: '2px'}}
                   src={image}
                 />
               )
             } else {
               return (
-                <img style={{ width: '3rem', border: '1px solid #d1d1d1', margin: '2px'}} onClick={() => emblaApi?.scrollTo(Number(index))}
+                <img key={`small-${index}`} style={{ width: '3rem', border: '1px solid #d1d1d1', margin: '2px'}} onClick={() => emblaApi?.scrollTo(Number(index))}
                   src={image}
                 />
               )

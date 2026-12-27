@@ -18,7 +18,7 @@ const ProductList = ({products}) => {
                 shortDescription={product.shortDescription}
                 images={product.images}
                 id={product.id}
-                price={product.price}
+                priceInCents={product.priceInCents}
                 rating={product.rating}
               />
             </Link>

@@ -7,6 +7,8 @@ import NoImage from '../assets/No_Image_Available.jpg'
 import SmallImageCarousel from './SmallImageCarousel'
 import { type EmblaOptionsType } from 'embla-carousel'
 
+import { centsToDollars } from '../utils/utils.ts'
+
 import AppleImage1 from '../assets/apple1.jpg'
 import AppleImage2 from '../assets/apple2.jpg'
 import AppleImage3 from '../assets/apple3.webp'
@@ -20,12 +22,12 @@ interface ProductCard {
   title: string
   shortDescription: string
   images: string[]
-  price: number
+  priceInCents: string
   rating: number
 }
 
 const ProductCard = (props: ProductCard) => {
-  const {id, images, title, shortDescription, price, rating} = props
+  const {id, images, title, shortDescription, priceInCents, rating} = props
   const ratingNumber = Number(rating)
   return (
     <Card variant="outlined" sx={{ p: '0.8rem', width: 280, height: 430, position: 'relative' }}>
@@ -59,7 +61,7 @@ const ProductCard = (props: ProductCard) => {
       <div style={{ position: 'absolute', bottom: '0.8rem'}}>
         <StarRating ratingOutOfFive={ratingNumber} id={id} size='small' />
         <Typography variant="h6">
-          <b>${Number(price).toFixed(2).toString()}</b>
+          <b>${centsToDollars(priceInCents)}</b>
         </Typography>
       </div>
     </Card>
