@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 import { Container, Grid, Typography } from "@mui/material"
 import { Box } from "@mui/material"
 import Card from '@mui/material/Card'
@@ -14,43 +14,20 @@ import AppleImage1 from '../assets/apple1.jpg'
 import AppleImage2 from '../assets/apple2.jpg'
 import AppleImage3 from '../assets/apple3.webp'
 import StarRating from './StarRating'
+import Counter from './Counter.tsx';
 
 const OPTIONS: EmblaOptionsType = { loop: true }
 const SLIDES = [AppleImage1, AppleImage2, AppleImage3]
 
-const Counter = () => {
-  const [count, setCount] = useState(0)
-  return (
-    <Card
-    variant='outlined'
-    color='info'
-    sx={{
-      width: "fit-content",
-      mt: 1.5,
-      mb: 1.5,
-    }}
-  >
-    <Button
-      variant='text'
-      color='inherit'
-      onClick={() => {if(count > 1){setCount(count - 1)}}}
-    >
-      -
-    </Button>
-    <span style={{marginLeft: '2rem', marginRight: '2rem'}}>{count}</span>
-    <Button
-      variant='text'
-      color='inherit'
-      onClick={() => setCount(count + 1)}
-    >
-      +
-    </Button>
-  </Card>
-  )
-}
-
 const ProductDetails = ({product}) => {
   if (!product) return
+
+  const counterRef = useRef(1)
+
+  const AddToCart = () => {
+    console.log(counterRef.current)
+  }
+
   return (
     <>
     <Container maxWidth="lg" sx={{ mt: 2 }}>
@@ -73,8 +50,10 @@ const ProductDetails = ({product}) => {
           <Typography variant="h5" sx={{marginTop: 1.5}}>
             <b>{centsToDollars(product.priceInCents)}</b>
           </Typography>
-          {Counter()}
-          <Button variant='contained' color='primary'>Add to cart</Button>
+          <Counter ref={counterRef} />
+          <Button variant='contained' color='primary' onClick={AddToCart}>
+            Add to cart
+          </Button>
         </Box>
       </Grid>
       <Card sx={{mt: 2}}>
